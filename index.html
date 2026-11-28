@@ -1,411 +1,1051 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Portfólio — Tarcyo Carvalho</title>
-  <link rel="icon" href="data:," />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarcyo Carvalho — Portfólio</title>
+<meta name="description" content="Portfólio de Tarcyo Carvalho: sites, aplicativos e sistemas sob medida.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--bg2:#111114;--bg3:#18181d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--txt:#ece7df;--mut:#8f8b84;--gold:#d6b27c;--gold2:#f3e1bd;--ok:#7fd8a6;--bad:#ff7b7b;--serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.77,0,.18,1);--ease2:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{max-width:100%;display:block}
+::selection{background:var(--gold);color:#000}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:150;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 
-  <link rel="stylesheet" href="./css/base.css?v=3" />
-  <link rel="stylesheet" href="./css/scene.css?v=3" />
-  <link rel="stylesheet" href="./css/sections.css?v=3" />
-  <link rel="stylesheet" href="./css/modal.css?v=3" />
+/* ===== ENTRADA ===== */
+#intro{position:fixed;inset:0;z-index:300;pointer-events:all}
+#intro .half{position:absolute;left:0;right:0;height:50.5%;background:#08080a;transition:transform 1.3s var(--ease)}
+#intro .top{top:0}#intro .bot{bottom:0}
+#intro.open .top{transform:translateY(-100%)}#intro.open .bot{transform:translateY(100%)}
+#intro.gone{display:none}
+.intro-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:2;transition:opacity .6s,transform .9s var(--ease)}
+#intro.open .intro-c{opacity:0;transform:scale(.96)}
+.intro-lbl{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--mut)}
+.intro-name{font-family:var(--serif);font-size:clamp(3rem,10vw,8rem);line-height:.9;text-align:center;overflow:hidden}
+.intro-name .ch{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease2) forwards}
+.intro-name em{color:var(--gold)}
+@keyframes rise{to{transform:none}}
+.intro-bar{width:min(320px,70vw);height:1px;background:var(--line2);position:relative;overflow:hidden}
+.intro-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0)}
+.intro-count{position:absolute;right:5vw;bottom:5vh;font-family:var(--serif);font-size:clamp(3rem,8vw,6rem);color:var(--line2);font-variant-numeric:tabular-nums}
+.intro-btn{opacity:0;transform:translateY(12px);transition:.8s var(--ease2);pointer-events:none}
+.intro-btn.show{opacity:1;transform:none;pointer-events:all}
+.intro-skip{position:absolute;left:5vw;bottom:6vh;font-size:.75rem;color:var(--mut);letter-spacing:.2em;text-transform:uppercase}
 
-  <!-- ESTILO CRÍTICO ANTI-CACHE: GARANTE TELA INICIAL CENTRALIZADA E VIDRO QUEBRADO -->
-  <style>
-    #webglScene {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
+/* ===== BOTÕES ===== */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:100px;border:1px solid var(--line2);font-size:.88rem;font-weight:600;letter-spacing:.04em;position:relative;overflow:hidden;transition:color .5s,border-color .5s;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);border-radius:inherit;transition:transform .55s var(--ease);z-index:-1}
+.btn:hover{color:#0a0a0c;border-color:var(--gold)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}.btn.solid::before{background:var(--txt)}
+.btn .ar{transition:transform .5s var(--ease)}.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
+.btn.sm{padding:10px 18px;font-size:.8rem}
 
-    .intro-splash {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw;
-      height: 100vh;
-      z-index: 9999 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: radial-gradient(circle at center, #0e1320 0%, #030508 100%) !important;
-      transition: opacity 0.85s ease, visibility 0.85s ease;
-      overflow: hidden;
-    }
+/* ===== CURSOR ===== */
+.cur,.cur-r{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;transform:translate(-50%,-50%);display:none}
+.cur{width:6px;height:6px;background:var(--gold)}
+.cur-r{width:38px;height:38px;border:1px solid rgba(214,178,124,.5);transition:width .35s var(--ease2),height .35s var(--ease2),background .35s,border-color .35s}
+.cur-r.big{width:84px;height:84px;background:rgba(214,178,124,.1);border-color:transparent}
+.cur-r.big::after{content:attr(data-t);position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold2)}
+@media (pointer:fine){.cur,.cur-r{display:block}}
 
-    .intro-splash.is-hidden {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
+/* ===== NAV ===== */
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left;transform:scaleX(0);z-index:120}
+nav.nav{position:fixed;top:0;left:0;right:0;z-index:110;transition:transform .6s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.nav.solid{background:rgba(10,10,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav.nav.hide{transform:translateY(-100%)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:var(--serif);font-size:1.6rem;letter-spacing:.01em}
+.logo b{color:var(--gold);font-weight:400}
+.nav-links{display:flex;gap:34px;font-size:.85rem;color:var(--mut)}
+.nav-links a{position:relative;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav-links a:hover,.nav-links a.act{color:var(--txt)}
+.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--txt);transition:.4s var(--ease)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:26px}
+body.menu .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:105;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 8vw;gap:8px;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .9s var(--ease)}
+body.menu .mmenu{clip-path:circle(150% at calc(100% - 40px) 40px)}
+.mmenu a{font-family:var(--serif);font-size:3rem;line-height:1.2}
+.mmenu a em{color:var(--gold);font-size:1rem;font-family:var(--sans);font-style:normal;margin-right:14px;vertical-align:middle}
+@media(max-width:860px){.nav-links,.nav .btn{display:none}.burger{display:block}}
 
-    .intro-splash__smoke {
-      position: absolute;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.28) 0%, rgba(148, 163, 184, 0.16) 40%, transparent 72%);
-      filter: blur(26px);
-      animation: smokeExpand 2.2s ease-out forwards;
-    }
+/* ===== HERO ===== */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:140px 0 90px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;will-change:transform}
+.o1{width:46vw;height:46vw;background:radial-gradient(circle,rgba(214,178,124,.30),transparent 65%);top:-12vw;right:-10vw}
+.o2{width:36vw;height:36vw;background:radial-gradient(circle,rgba(120,110,255,.14),transparent 65%);bottom:-10vw;left:-8vw}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:90px 90px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);opacity:.5}
+.hero-in{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);padding:9px 16px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.02)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(127,216,166,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(127,216,166,0)}100%{box-shadow:0 0 0 0 rgba(127,216,166,0)}}
+.hero-title{font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,15vw,15rem);line-height:.86;letter-spacing:-.02em;margin:30px 0 40px}
+.hero-title .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero-title em{color:var(--gold);padding-left:clamp(0px,8vw,140px);display:inline-block}
+.ch{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease2)}
+.played .ch{transform:none}
+.hero-bottom{display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:30px}
+.hero-sub{color:var(--mut);max-width:440px;font-size:1.02rem}
+.hero-role{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2}
+.rot{color:var(--gold);font-style:italic;display:inline-block;transition:opacity .45s,transform .45s var(--ease2)}
+.rot.out{opacity:0;transform:translateY(-14px)}
+.scroll-cue{position:absolute;right:4vw;top:50%;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:14px;z-index:2}
+.scroll-cue::after{content:"";width:1px;height:70px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.hero-bottom{grid-template-columns:1fr;gap:22px}.scroll-cue{display:none}}
 
-    .intro-splash__slash {
-      position: absolute;
-      width: 150%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #ffffff, #ef4444, transparent);
-      transform: rotate(-20deg);
-      animation: slashSweep 0.6s ease-out forwards;
-    }
+/* ===== MARQUEE ===== */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg2)}
+.mq-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.8rem);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq-track span::after{content:"✦";color:var(--gold);font-size:.6em}
+.mq-track span:nth-child(even){font-style:italic;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-    .intro-splash__content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 20px;
-    }
+/* ===== SEÇÕES ===== */
+section.sec{padding:clamp(90px,14vw,170px) 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.kicker{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7vw,6rem);line-height:.95;letter-spacing:-.015em}
+.h2 em{color:var(--gold)}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1.1s var(--ease2),transform 1.1s var(--ease2);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.rv-mask.in{clip-path:inset(0 0 0 0)}
 
-    .intro-splash__tag {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      color: #ef4444;
-      margin-bottom: 10px;
-    }
+/* sobre */
+.about-g{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(40px,7vw,110px)}
+.statement{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.12}
+.statement .w{opacity:.14;transition:opacity .35s}
+.statement .w.on{opacity:1}
+.about-side p{color:var(--mut);margin-bottom:30px;white-space:pre-line}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:10px}
+.stat{background:var(--bg);padding:26px 22px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;display:block;color:var(--gold2)}
+.stat span{font-size:.8rem;color:var(--mut)}
+.stat:last-child:nth-child(odd){grid-column:span 2}
+@media(max-width:900px){.about-g{grid-template-columns:1fr}}
 
-    .intro-splash__title {
-      font-size: clamp(2.1rem, 8vw, 4.4rem);
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      color: #f8fafc;
-      margin: 0;
-      text-shadow: 0 0 32px rgba(239, 68, 68, 0.4);
-      animation: smokeReveal 1s ease-out forwards;
-    }
+/* serviços */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--line)}
+.svc-i{padding:44px 30px 44px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .6s var(--ease)}
+.svc-i:hover{padding-left:18px}
+.svc-i::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(214,178,124,.07),transparent);opacity:0;transition:opacity .5s}
+.svc-i:hover::before{opacity:1}
+.svc-n{font-size:.75rem;color:var(--gold);letter-spacing:.2em}
+.svc-i h3{font-family:var(--serif);font-weight:400;font-size:2rem;margin:18px 0 12px;line-height:1.1}
+.svc-i p{color:var(--mut);font-size:.93rem;max-width:300px}
 
-    .intro-splash__name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.9rem, 3vw, 1.2rem);
-      letter-spacing: 0.34em;
-      color: #cbd5e1;
-      margin-top: 12px;
-      animation: smokeReveal 1.2s ease-out forwards;
-    }
+/* trabalhos */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.flt{padding:11px 20px;border-radius:100px;border:1px solid var(--line2);font-size:.82rem;color:var(--mut);transition:.4s}
+.flt sup{font-size:.65rem;margin-left:4px;opacity:.7}
+.flt:hover{color:var(--txt)}
+.flt.act{background:var(--txt);color:#0a0a0c;border-color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3vw,40px);grid-auto-flow:dense;transition:opacity .4s}
+.grid.fade{opacity:0}
+.card{cursor:pointer;position:relative}
+.card.feat{grid-column:span 2}
+.cover{aspect-ratio:4/3;border-radius:22px;overflow:hidden;position:relative;background:var(--bg3);transform-style:preserve-3d;transition:transform .6s var(--ease2),border-radius .6s}
+.card.feat .cover{aspect-ratio:21/9}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease2)}
+.card:hover .cover img,.card:hover .ph-in{transform:scale(1.06)}
+.card:hover .cover{border-radius:34px}
+.ph{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,var(--c),transparent 60%),radial-gradient(90% 90% at 0% 100%,color-mix(in srgb,var(--c) 45%,#000),transparent 70%),#0e0e11}
+.ph-in{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(22px,3vw,40px);transition:transform 1.2s var(--ease2)}
+.ph-in .big{font-family:var(--serif);font-size:clamp(4rem,10vw,9rem);line-height:.8;color:rgba(255,255,255,.92);mix-blend-mode:overlay}
+.ph-in .ttl{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2.4rem);color:rgba(255,255,255,.85);text-align:right;max-width:60%;line-height:1.05}
+.ph::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(135deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(135deg,#000,transparent 70%)}
+.badge{position:absolute;top:18px;left:18px;z-index:2;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 13px;border-radius:100px;background:rgba(10,10,12,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12)}
+.badge.m{color:var(--gold2)}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:22px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.05;position:relative;display:inline-block}
+.card h3::after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.card:hover h3::after{transform:scaleX(1)}
+.card .cat{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.card p{color:var(--mut);font-size:.93rem;margin-top:8px;max-width:560px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 0;border:1px dashed var(--line2);border-radius:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card.feat{grid-column:auto}.card.feat .cover{aspect-ratio:4/3}}
 
-    .portrait-frame {
-      position: relative;
-      overflow: hidden;
-    }
+/* texto gigante em movimento */
+.bigtext{overflow:hidden;padding:40px 0;white-space:nowrap}
+.bigtext div{font-family:var(--serif);font-size:clamp(5rem,16vw,15rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(236,231,223,.18);will-change:transform}
+.bigtext em{-webkit-text-stroke:0;color:var(--gold)}
 
-    .impact-flash {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(239,68,68,0.55) 40%, transparent 75%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 4;
-    }
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:22px;padding:32px 26px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);transition:transform .6s var(--ease2),border-color .5s}
+.step:hover{transform:translateY(-8px);border-color:rgba(214,178,124,.4)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:3.4rem;color:var(--gold);line-height:1;display:block;margin-bottom:26px}
+.step h4{font-size:1.05rem;font-weight:600;margin-bottom:8px}
+.step p{color:var(--mut);font-size:.9rem}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 
-    .shatter-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
+/* contato */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.ct-big{font-family:var(--serif);font-size:clamp(3rem,9vw,8.5rem);line-height:.92;letter-spacing:-.02em}
+.ct-big em{color:var(--gold)}
+.ct-g{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,6vw,90px);margin-top:80px}
+.ct-links a{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font-size:1.05rem;transition:padding .5s var(--ease),color .3s}
+.ct-links a:hover{padding-left:14px;color:var(--gold2)}
+.ct-links a small{color:var(--mut);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
+.form{display:grid;gap:16px}
+.fld{position:relative}
+.fld input,.fld textarea,.fld select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:22px 0 10px;outline:none;transition:border-color .4s;resize:vertical}
+.fld textarea{min-height:120px}
+.fld label{position:absolute;left:0;top:22px;color:var(--mut);font-size:.95rem;pointer-events:none;transition:.35s var(--ease2)}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hp{position:absolute;left:-9999px;opacity:0}
+@media(max-width:860px){.ct-g{grid-template-columns:1fr}}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ft a:hover{color:var(--gold)}
 
-    .shatter-overlay path {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.85);
-      stroke-width: 1.7;
-      filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.75));
-    }
+/* modal projeto */
+.pm{position:fixed;inset:0;z-index:250;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+.pm.on{visibility:visible}
+.pm-bg{position:absolute;inset:0;background:rgba(5,5,7,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .6s}
+.pm.on .pm-bg{opacity:1}
+.pm-box{position:relative;width:min(1100px,100%);max-height:92svh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform .9s var(--ease)}
+.pm.on .pm-box{transform:none}
+.pm-cover{aspect-ratio:21/9;position:relative;overflow:hidden}
+.pm-cover img{width:100%;height:100%;object-fit:cover}
+.pm-body{padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.pm-body h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:10px 0 20px}
+.pm-body .desc{color:var(--mut);white-space:pre-line}
+.pm-side dl{display:grid;gap:18px}
+.pm-side dt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pm-side dd{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-size:.78rem;padding:6px 12px;border:1px solid var(--line2);border-radius:100px}
+.x{position:absolute;top:16px;right:16px;z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(10,10,12,.6);backdrop-filter:blur(10px);border:1px solid var(--line2);font-size:1.2rem;transition:transform .5s var(--ease)}
+.x:hover{transform:rotate(90deg)}
+@media(max-width:760px){.pm-body{grid-template-columns:1fr}.pm-cover{aspect-ratio:4/3}}
 
-    .portrait-frame.is-shattered {
-      border-color: rgba(239, 68, 68, 0.75) !important;
-      box-shadow: 0 0 40px rgba(239, 68, 68, 0.35) !important;
-      animation: cardShake 0.45s ease both;
-    }
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,200%);opacity:0;visibility:hidden;z-index:500;background:var(--txt);color:#0a0a0c;padding:14px 22px;border-radius:100px;font-size:.88rem;font-weight:600;transition:transform .6s var(--ease);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast.bad{background:var(--bad)}
 
-    .portrait-frame.is-shattered .shatter-overlay {
-      opacity: 1 !important;
-    }
-
-    .portrait-frame.is-shattered .impact-flash {
-      animation: flashHit 0.55s ease-out forwards;
-    }
-
-    @keyframes slashSweep {
-      0% { opacity: 0; transform: rotate(-20deg) translateX(-100%); }
-      50% { opacity: 1; }
-      100% { opacity: 0; transform: rotate(-20deg) translateX(100%); }
-    }
-
-    @keyframes smokeExpand {
-      0% { transform: scale(0.25); opacity: 0; }
-      40% { opacity: 1; }
-      100% { transform: scale(1.7); opacity: 0.35; }
-    }
-
-    @keyframes smokeReveal {
-      0% { opacity: 0; filter: blur(12px); transform: scale(1.06); }
-      100% { opacity: 1; filter: blur(0); transform: scale(1); }
-    }
-
-    @keyframes cardShake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-7px, 4px, 0) rotate(-1deg); }
-      50% { transform: translate3d(7px, -3px, 0) rotate(1deg); }
-      75% { transform: translate3d(-4px, 2px, 0); }
-    }
-
-    @keyframes flashHit {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-  </style>
+/* ===== ADMIN ===== */
+#admin{position:fixed;inset:0;z-index:350;background:var(--bg);overflow:auto;display:none}
+#admin.on{display:block}
+.login{min-height:100svh;display:grid;place-items:center;padding:30px;position:relative;overflow:hidden}
+.login-card{width:min(420px,100%);border:1px solid var(--line);border-radius:26px;padding:40px 34px;background:rgba(17,17,20,.8);backdrop-filter:blur(20px);position:relative;z-index:2}
+.login-card h1{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;margin:18px 0 6px}
+.login-card .sub{color:var(--mut);font-size:.88rem;margin-bottom:26px}
+.lock-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(214,178,124,.12);color:var(--gold);font-size:1.3rem}
+.msg{font-size:.84rem;margin-top:14px;min-height:1.2em}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.warn{font-size:.8rem;color:var(--gold2);background:rgba(214,178,124,.08);border:1px solid rgba(214,178,124,.25);border-radius:14px;padding:12px 14px;margin-bottom:20px}
+.dash{display:none;min-height:100svh;grid-template-columns:250px 1fr}
+.dash.on{display:grid}
+.side{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100svh;background:var(--bg2)}
+.side .logo{padding:0 12px 26px}
+.side button,.side a{text-align:left;padding:12px 14px;border-radius:12px;font-size:.9rem;color:var(--mut);display:flex;gap:12px;align-items:center;transition:.3s}
+.side button:hover,.side a:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+.side button.act{color:#0a0a0c;background:var(--gold)}
+.side .sp{flex:1}
+.side .who{font-size:.75rem;color:var(--mut);padding:10px 14px;word-break:break-all}
+.main{padding:clamp(22px,4vw,50px);min-width:0}
+.main-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.main-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1}
+.main-h p{color:var(--mut);font-size:.88rem}
+.tab{display:none}.tab.on{display:block;animation:fin .6s var(--ease2)}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg2)}
+.kpi b{font-family:var(--serif);font-weight:400;font-size:2.4rem;display:block;line-height:1;color:var(--gold2)}
+.kpi span{font-size:.78rem;color:var(--mut)}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:78px 1fr auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--bg2);transition:border-color .3s}
+.row:hover{border-color:var(--line2)}
+.thumb{width:78px;height:58px;border-radius:12px;overflow:hidden;position:relative;background:var(--bg3)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ph-in{padding:8px}.thumb .ph-in .big{font-size:2rem}.thumb .ph-in .ttl{display:none}
+.row h4{font-weight:600;font-size:.98rem}
+.row small{color:var(--mut);font-size:.78rem}
+.pill{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;border:1px solid var(--line2);margin-left:6px;vertical-align:middle}
+.pill.on{color:var(--ok);border-color:rgba(127,216,166,.4)}.pill.off{color:var(--bad);border-color:rgba(255,123,123,.4)}.pill.f{color:var(--gold);border-color:rgba(214,178,124,.4)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ib{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;font-size:.9rem;transition:.3s;color:var(--mut)}
+.ib:hover{border-color:var(--gold);color:var(--gold)}
+.ib.del:hover{border-color:var(--bad);color:var(--bad)}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;max-width:900px}
+.pf .full{grid-column:1/-1}
+.in2 label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.in2 input,.in2 textarea,.in2 select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .3s}
+.in2 textarea{min-height:100px;resize:vertical}
+.in2 input:focus,.in2 textarea:focus,.in2 select:focus{border-color:var(--gold)}
+.in2 .hint{font-size:.74rem;color:var(--mut);margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.ed{position:fixed;inset:0;z-index:360;display:none;align-items:center;justify-content:center;padding:20px}
+.ed.on{display:flex}
+.ed-bg{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.ed-box{position:relative;width:min(860px,100%);max-height:92svh;overflow:auto;background:var(--bg);border:1px solid var(--line2);border-radius:24px;padding:clamp(22px,3vw,36px);animation:fin .5s var(--ease2)}
+.ed-box h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;margin-bottom:24px}
+.prev{aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--bg3)}
+.prev img{width:100%;height:100%;object-fit:cover}
+.ed-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:26px;flex-wrap:wrap}
+.msgs .m{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg2)}
+.msgs .m-h{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.msgs .m p{color:var(--mut);white-space:pre-line;font-size:.92rem}
+.adm-top{display:none}
+@media(max-width:860px){
+ .dash.on{grid-template-columns:1fr}
+ .side{position:fixed;inset:0 30% 0 0;z-index:5;transform:translateX(-102%);transition:transform .5s var(--ease);height:100svh}
+ body.amenu .side{transform:none}
+ .adm-top{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:4}
+ .kpis{grid-template-columns:1fr 1fr}
+ .pf{grid-template-columns:1fr}
+ .row{grid-template-columns:60px 1fr}.thumb{width:60px;height:48px}.acts{grid-column:1/-1;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.ch{transform:none}}
+</style>
 </head>
-<body>
-  <!-- PALCO 3D (KUNAI & ESTILHAÇOS) -->
-  <canvas id="webglScene" aria-hidden="true"></canvas>
-  <div class="vignette-overlay" aria-hidden="true"></div>
+<body class="lock">
+<div class="grain"></div>
+<div class="cur"></div><div class="cur-r"></div>
+<div class="prog" id="prog"></div>
 
-  <!-- TELA INICIAL CINEMATOGRÁFICA -->
-  <div class="intro-splash" id="introSplash" aria-hidden="true">
-    <div class="intro-splash__smoke"></div>
-    <div class="intro-splash__slash"></div>
-    <div class="intro-splash__content">
-      <span class="intro-splash__tag">ENGENHARIA MOBILE &amp; WEB</span>
-      <h2 class="intro-splash__title">PORTFÓLIO</h2>
-      <p class="intro-splash__name">TARCYO CARVALHO</p>
+<!-- ENTRADA -->
+<div id="intro">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="intro-c">
+    <div class="intro-lbl">Portfólio · <span id="yr1"></span></div>
+    <div class="intro-name" id="introName"></div>
+    <div class="intro-bar"><i id="introBar"></i></div>
+    <button class="btn solid intro-btn mag" id="enterBtn">Entrar <span class="ar">→</span></button>
+  </div>
+  <div class="intro-count" id="introCount">000</div>
+  <button class="intro-skip" id="skipBtn">Pular</button>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo" id="logo">T<b>.</b>C</a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#processo">Processo</a><a href="#contato">Contato</a>
     </div>
+    <a href="#contato" class="btn sm mag">Vamos conversar <span class="ar">→</span></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#sobre"><em>01</em>Sobre</a><a href="#servicos"><em>02</em>Serviços</a><a href="#trabalhos"><em>03</em>Trabalhos</a><a href="#processo"><em>04</em>Processo</a><a href="#contato"><em>05</em>Contato</a>
+</div>
+
+<main id="site">
+  <section class="hero" id="home">
+    <div class="hero-grid"></div><div class="orb o1"></div><div class="orb o2"></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow rv"><span class="dot"></span><span id="avail">Disponível para novos projetos</span></span>
+      <h1 class="hero-title" id="heroTitle"><span class="ln" id="hn1"></span><span class="ln"><em id="hn2"></em></span></h1>
+      <div class="hero-bottom">
+        <p class="hero-sub rv" style="--d:.2s" id="heroSub"></p>
+        <div class="hero-role rv" style="--d:.3s">Eu crio <span class="rot" id="rot"></span></div>
+        <a href="#trabalhos" class="btn solid mag rv" style="--d:.4s">Ver trabalhos <span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="scroll-cue">Role</div>
+  </section>
+
+  <div class="marquee"><div class="mq-track" id="mq"></div></div>
+
+  <section class="sec" id="sobre">
+    <div class="wrap about-g">
+      <div>
+        <div class="kicker rv">Sobre mim</div>
+        <p class="statement" id="statement"></p>
+      </div>
+      <div class="about-side">
+        <p class="rv" id="aboutTxt"></p>
+        <div class="stats rv" style="--d:.15s" id="stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="kicker rv">O que eu faço</div><h2 class="h2 rv">Serviços <em>sob medida</em></h2></div></div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
+
+  <div class="bigtext"><div id="bt1">Projetos <em>&</em> Modelos — Projetos <em>&</em> Modelos —</div></div>
+
+  <section class="sec" id="trabalhos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker rv">Portfólio</div><h2 class="h2 rv">Trabalhos <em>selecionados</em></h2></div>
+        <div class="filters rv" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="processo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="kicker rv">Como trabalho</div><h2 class="h2 rv">Do rascunho <em>ao ar</em></h2></div></div>
+      <div class="steps">
+        <div class="step rv"><h4>Conversa</h4><p>Entendo o seu negócio, o público e o que o projeto precisa resolver.</p></div>
+        <div class="step rv" style="--d:.1s"><h4>Design</h4><p>Desenho a identidade visual e as telas antes de escrever o código.</p></div>
+        <div class="step rv" style="--d:.2s"><h4>Desenvolvimento</h4><p>Construo com animações, painel administrativo e foco em celular.</p></div>
+        <div class="step rv" style="--d:.3s"><h4>Entrega</h4><p>Publico, ensino a usar o painel e acompanho os primeiros passos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contato">
+    <div class="wrap">
+      <div class="kicker rv">Contato</div>
+      <h2 class="ct-big rv-mask">Vamos criar algo<br><em>juntos?</em></h2>
+      <div class="ct-g">
+        <div class="ct-links rv" id="ctLinks"></div>
+        <form class="form rv" style="--d:.15s" id="ctForm" autocomplete="on">
+          <div class="fld"><input id="cName" maxlength="80" placeholder=" " required><label for="cName">Seu nome</label></div>
+          <div class="fld"><input id="cEmail" type="email" maxlength="120" placeholder=" " required><label for="cEmail">Seu e-mail ou WhatsApp</label></div>
+          <div class="fld"><textarea id="cMsg" maxlength="2000" placeholder=" " required></textarea><label for="cMsg">Conte sobre o seu projeto</label></div>
+          <input class="hp" id="cHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div><button class="btn solid mag" type="submit" id="cBtn">Enviar mensagem <span class="ar">→</span></button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer><div class="wrap ft"><span id="ftName"></span><a href="#home">Voltar ao topo ↑</a></div></footer>
+</main>
+
+<!-- MODAL PROJETO -->
+<div class="pm" id="pm"><div class="pm-bg" data-close></div><div class="pm-box"><button class="x" data-close aria-label="Fechar">✕</button><div id="pmC"></div></div></div>
+
+<!-- ADMIN -->
+<div id="admin">
+  <div class="login" id="loginV">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <form class="login-card" id="loginF">
+      <div class="lock-ic">🔒</div>
+      <h1>Área restrita</h1>
+      <p class="sub">Painel de controle do portfólio.</p>
+      <div class="warn" id="demoWarn" style="display:none">Modo demonstração: o Firebase ainda não foi configurado. As alterações ficam só neste navegador. Senha de teste: <b>admin123</b></div>
+      <div class="in2" style="margin-bottom:14px"><label>E-mail</label><input id="lEmail" type="email" autocomplete="username" required></div>
+      <div class="in2"><label>Senha</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="lBtn" type="submit">Entrar <span class="ar">→</span></button><a href="#" class="btn" id="backSite">Voltar ao site</a></div>
+      <div class="msg" id="lMsg"></div>
+    </form>
   </div>
 
-  <!-- BARRA DE PROGRESSO SUPERIOR -->
-  <div class="top-progress" aria-hidden="true">
-    <div class="top-progress__bar" id="scrollProgress"></div>
-  </div>
-
-  <!-- NAVEGAÇÃO SUPERIOR -->
-  <header class="topbar" id="topbar">
-    <div class="container topbar__inner">
-      <a href="#hero" class="brand">
-        <span class="brand__dot"></span>
-        <span>TARCYO.DEV</span>
-      </a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#hero" data-nav="hero">Início</a>
-        <a href="#projetos" data-nav="projetos">Projetos</a>
-        <a href="#stack" data-nav="stack">Arquitetura</a>
-        <a href="#contato" data-nav="contato">Contato</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main id="smoothContent">
-    <section class="story-section hero" id="hero">
-      <div class="container hero__grid">
-        <div class="hero__content glass-panel">
-          <div class="eyebrow-row">
-            <span class="status-pill"><span class="pulse"></span> DISPONÍVEL PARA PROJETOS</span>
-          </div>
-
-          <h1 class="hero__title">
-            Tarcyo Carvalho
-            <span>Engenharia Mobile &amp; Sistemas Web de Alta Performance.</span>
-          </h1>
-
-          <p class="hero__bio" id="heroBioText">
-            Desenvolvedor especializado em aplicativos multiplataforma com <strong>React Native, Expo e TypeScript</strong>
-            e ecossistemas web completos com <strong>HTML, CSS, JavaScript, Vercel e Neon PostgreSQL</strong>.
-          </p>
-
-          <div class="hero__actions">
-            <a href="#projetos" class="btn btn--primary">Explorar Projetos ↓</a>
-            <a href="#contato" class="btn btn--ghost">Iniciar Conversa</a>
-          </div>
-
-          <div class="hero__metrics">
-            <div class="metric">
-              <strong>06+</strong>
-              <span>Sistemas &amp; Apps Reais</span>
-            </div>
-            <div class="metric">
-              <strong>FULL-STACK</strong>
-              <span>Mobile, Web, APIs &amp; PIX</span>
-            </div>
-            <div class="metric">
-              <strong>60 FPS</strong>
-              <span>WebGL &amp; UI Responsiva</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RETRATO QUE QUEBRA NO IMPACTO DA KUNAI -->
-        <div class="hero__visual">
-          <div class="portrait-card" id="portraitCard">
-            <div class="portrait-card__halo"></div>
-            <div class="portrait-frame" id="portraitFrame">
-              <img
-                src="./assets/img/avatar-tarcyo.jpg"
-                alt="Tarcyo Carvalho"
-                class="portrait-frame__img"
-              />
-
-              <div class="impact-flash" id="impactFlash" aria-hidden="true"></div>
-
-              <svg class="shatter-overlay" id="shatterOverlay" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-                <circle cx="205" cy="245" r="7" fill="rgba(255,255,255,0.9)" />
-                <circle cx="205" cy="245" r="24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" />
-                <circle cx="205" cy="245" r="56" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
-                <path d="M205 245 L140 165 L75 80 L15 12" />
-                <path d="M205 245 L265 150 L335 65 L392 8" />
-                <path d="M205 245 L295 225 L365 205 L400 198" />
-                <path d="M205 245 L285 320 L345 415 L390 492" />
-                <path d="M205 245 L195 350 L185 435 L178 500" />
-                <path d="M205 245 L115 310 L48 395 L6 475" />
-                <path d="M205 245 L105 235 L32 220 L0 212" />
-                <path d="M205 245 L210 130 L218 45 L222 0" />
-                <path d="M140 165 L210 130 L265 150 L295 225 L285 320 L195 350 L115 310 L105 235 Z" />
-                <path d="M75 80 L218 45 L335 65 L365 205 L345 415 L185 435 L48 395 L32 220 Z" />
-              </svg>
-
-              <div class="portrait-frame__caption">
-                <span class="status-dot"></span>
-                <span>TARCYO CARVALHO · DEV</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="adm-top"><span class="logo">T<b>.</b>C</span><button class="btn sm" id="amenuBtn">Menu</button></div>
+  <div class="dash" id="dashV">
+    <aside class="side">
+      <span class="logo">T<b>.</b>C <small style="font-family:var(--sans);font-size:.7rem;color:var(--mut)">admin</small></span>
+      <button class="act" data-tab="tProj">◫ Projetos</button>
+      <button data-tab="tProf">◎ Perfil & textos</button>
+      <button data-tab="tMsg">✉ Mensagens <span id="msgCount"></span></button>
+      <div class="sp"></div>
+      <a href="#" id="viewSite">↗ Ver site</a>
+      <div class="who" id="who"></div>
+      <button id="logout">⏻ Sair</button>
+    </aside>
+    <div class="main">
+      <div class="tab on" id="tProj">
+        <div class="main-h"><div><h2>Projetos</h2><p>Publique, edite, destaque e reordene seus trabalhos.</p></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sm" id="seedBtn" style="display:none">Importar trabalhos iniciais</button><button class="btn solid sm" id="newBtn">+ Novo projeto</button></div></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="list" id="plist"></div>
       </div>
-    </section>
-
-    <section class="story-section" id="projetos">
-      <div class="container">
-        <div class="section__header glass-panel">
-          <div>
-            <span class="eyebrow">02 // PORTFÓLIO SELECIONADO</span>
-            <h2>Aplicações &amp; Plataformas em Produção</h2>
-          </div>
-
-          <div class="filters" role="tablist" aria-label="Filtrar projetos">
-            <button class="filter-btn is-active" data-filter="all" type="button">Todos</button>
-            <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
-            <button class="filter-btn" data-filter="web" type="button">Web &amp; E-commerce</button>
-            <button class="filter-btn" data-filter="interativo" type="button">Interativos</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid"></div>
+      <div class="tab" id="tProf">
+        <div class="main-h"><div><h2>Perfil & textos</h2><p>Tudo o que aparece no site, fora os projetos.</p></div><button class="btn solid sm" id="saveProf">Salvar alterações</button></div>
+        <form class="pf" id="profF"></form>
       </div>
-    </section>
-
-    <section class="story-section" id="stack">
-      <div class="container">
-        <div class="section__header glass-panel">
-          <div>
-            <span class="eyebrow">03 // INFRAESTRUTURA &amp; STACK</span>
-            <h2>Arquitetura desenhada para escalar</h2>
-          </div>
-        </div>
-
-        <div class="stack-grid">
-          <article class="stack-card glass-panel">
-            <span class="mono-index">[01]</span>
-            <h3>Mobile Multiplataforma</h3>
-            <p>Apps nativos com foco em fluidez, testes em campo via APK, geolocalização e assistentes de voz.</p>
-            <div class="tags">
-              <span>React Native</span>
-              <span>Expo</span>
-              <span>TypeScript</span>
-              <span>EAS Build</span>
-            </div>
-          </article>
-
-          <article class="stack-card glass-panel">
-            <span class="mono-index">[02]</span>
-            <h3>Web Full-Stack &amp; Pagamentos</h3>
-            <p>Lojas virtuais, painéis administrativos, checkouts com validação server-side e banco serverless.</p>
-            <div class="tags">
-              <span>HTML5 / CSS3 / JS</span>
-              <span>Vercel</span>
-              <span>Neon PostgreSQL</span>
-              <span>Mercado Pago / PIX</span>
-            </div>
-          </article>
-
-          <article class="stack-card glass-panel">
-            <span class="mono-index">[03]</span>
-            <h3>Experiências Interativas &amp; CMS</h3>
-            <p>Sistemas sob medida com persistência dinâmica, animações 60 FPS e controle total pelo cliente.</p>
-            <div class="tags">
-              <span>Three.js / WebGL</span>
-              <span>REST APIs</span>
-              <span>JSONBin</span>
-              <span>Painel Admin</span>
-            </div>
-          </article>
-        </div>
+      <div class="tab" id="tMsg">
+        <div class="main-h"><div><h2>Mensagens</h2><p>Enviadas pelo formulário de contato.</p></div><button class="btn sm" id="reloadMsg">Atualizar</button></div>
+        <div class="list msgs" id="mlist"></div>
       </div>
-    </section>
-
-    <section class="story-section" id="contato">
-      <div class="container">
-        <div class="contact-box glass-panel">
-          <div>
-            <span class="eyebrow">04 // CONEXÃO DIRETA</span>
-            <h2>Pronto para construir seu próximo aplicativo ou sistema web?</h2>
-            <p id="contactBioText">
-              Entre em contato para orçamentos, parcerias técnicas ou desenvolvimento sob medida com painel administrativo completo.
-            </p>
-          </div>
-          <div class="contact-box__actions">
-            <a href="mailto:contato@tarcyo.dev" id="contactEmailBtn" class="btn btn--primary">Enviar E-mail</a>
-            <a href="https://github.com/tarcyocarvalho1-crypto" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">GitHub</a>
-            <a href="#hero" class="btn btn--ghost">Topo ↑</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span>© <span id="year"></span> Tarcyo Carvalho de Sousa</span>
-      <span>Engenharia Mobile &amp; Sistemas Web</span>
-    </div>
-  </footer>
-
-  <!-- MODAL DE DETALHES DO PROJETO -->
-  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal__backdrop" data-close-modal="true"></div>
-    <div class="modal__dialog glass-panel" role="document">
-      <button class="modal__close" id="closeModalBtn" type="button" aria-label="Fechar detalhes">✕</button>
-      <span class="modal__category" id="modalCategory"></span>
-      <h3 id="modalTitle"></h3>
-      <p class="modal__desc" id="modalDesc"></p>
-      <ul class="modal__highlights" id="modalHighlights"></ul>
-      <div class="tags" id="modalTags"></div>
-      <div class="modal__footer" id="modalFooter"></div>
     </div>
   </div>
+</div>
 
-  <!-- SCRIPTS COM ANTI-CACHE (?v=3) -->
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <script src="./js/store.js?v=3"></script>
-  <script src="./js/scene3d.js?v=3"></script>
-  <script src="./js/main.js?v=3"></script>
+<!-- EDITOR -->
+<div class="ed" id="ed"><div class="ed-bg" data-edclose></div>
+  <form class="ed-box" id="edF">
+    <h3 id="edT">Novo projeto</h3>
+    <div class="pf">
+      <div class="in2"><label>Título *</label><input name="title" maxlength="80" required></div>
+      <div class="in2"><label>Tipo</label><select name="type"><option value="projeto">Projeto</option><option value="modelo">Modelo</option></select></div>
+      <div class="in2"><label>Categoria</label><input name="category" maxlength="40" placeholder="Ex.: Site, App, Clínica"></div>
+      <div class="in2"><label>Ano</label><input name="year" maxlength="10" placeholder="2026"></div>
+      <div class="in2 full"><label>Resumo (aparece no card)</label><input name="short" maxlength="160"></div>
+      <div class="in2 full"><label>Descrição completa</label><textarea name="description" maxlength="3000"></textarea></div>
+      <div class="in2"><label>Tecnologias / recursos</label><input name="tech" placeholder="Separe por vírgula"></div>
+      <div class="in2"><label>Link (site, demo, loja)</label><input name="link" type="url" placeholder="https://..."></div>
+      <div class="in2"><label>Imagem de capa</label><input type="file" id="edFile" accept="image/*"><div class="hint">É comprimida automaticamente. Ou cole um link abaixo.</div></div>
+      <div class="in2"><label>Ou link da imagem</label><input name="imageUrl" type="url" placeholder="https://..."></div>
+      <div class="in2"><label>Cor da capa (sem imagem)</label><input name="color" type="color" value="#d6b27c" style="height:48px;padding:6px"></div>
+      <div class="in2" style="display:flex;flex-direction:column;justify-content:flex-end;gap:12px">
+        <label class="chk"><input type="checkbox" name="published" checked> Publicado no site</label>
+        <label class="chk"><input type="checkbox" name="featured"> Destaque (card grande)</label>
+      </div>
+      <div class="full"><div class="prev" id="edPrev"></div><button type="button" class="btn sm" id="edRmImg" style="margin-top:10px">Remover imagem</button></div>
+    </div>
+    <div class="ed-foot"><button type="button" class="btn" data-edclose>Cancelar</button><button class="btn solid" type="submit" id="edSave">Salvar projeto</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* =========================================================
+   1) CONFIGURAÇÃO — cole aqui os dados do seu projeto Firebase
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBglQMRp-w-_hG02a4v5hqzTsOa8dGumpo",
+  authDomain: "tarcyo-carvalho.firebaseapp.com",
+  projectId: "tarcyo-carvalho",
+  storageBucket: "tarcyo-carvalho.firebasestorage.app",
+  messagingSenderId: "589922233853",
+  appId: "1:589922233853:web:30c0892a23a1d65ca67d94",
+  measurementId: "G-3JZWKXFSGL"
+};
+const ADMIN_UID = "EloKFOcbfghzTCqfbLv4rpl7nSm1";
+const FB_V = "10.12.2";
+const USE_FB = !!FIREBASE_CONFIG.apiKey;
+
+/* ========================= utilidades ========================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeLink = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeImg = u => /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#d6b27c';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;
+function toast(t, type = '') { const el = $('#toast'); el.textContent = t; el.className = 'toast on ' + type; clearTimeout(toastT); toastT = setTimeout(() => el.className = 'toast', 3200); }
+
+/* ========================= dados iniciais ========================= */
+const DEFAULT_PROFILE = {
+  name: "Tarcyo Carvalho",
+  initials: "T.C",
+  available: "Disponível para novos projetos",
+  headline: "Desenvolvo sites, aplicativos e sistemas com visual elegante, animações e painel administrativo para o cliente ter controle de tudo.",
+  rotate: "sites elegantes, aplicativos, painéis administrativos, convites digitais, experiências que vendem",
+  statement: "Transformo ideias em produtos digitais bonitos, rápidos e fáceis de usar — feitos para chamar atenção e trazer resultado.",
+  about: "Sou cofundador do HUBy, um aplicativo de mobilidade, e crio modelos de sites prontos para diferentes negócios: clínicas, escritórios de advocacia, sorveterias, lojas de suplementos e mais.\n\nCada projeto nasce sob medida, com tela de entrada, animações no scroll e uma área administrativa para o dono atualizar o conteúdo sozinho.",
+  stats: "{projetos}|Projetos publicados\n{modelos}|Modelos prontos\n100%|Feito sob medida",
+  services: "Sites institucionais|Páginas elegantes para empresas, clínicas e escritórios, com animações e foco em conversão.\nAplicativos|Apps para celular com telas pensadas para o usuário final e para a equipe.\nPainéis administrativos|Áreas seguras para o cliente editar textos, produtos e ver contatos sem depender de ninguém.\nConvites & eventos|Convites digitais com confirmação de presença, contagem regressiva e lista de presentes.",
+  marquee: "Sites, Aplicativos, Painéis admin, Modelos prontos, Convites digitais, Lojas online",
+  email: "", whatsapp: "", instagram: "", github: "", linkedin: ""
+};
+const SEED = [
+  {title:"HUBy", type:"projeto", category:"App de mobilidade", year:"2026", short:"Aplicativo de corridas no estilo Uber, que estou criando com meu sócio.", description:"Aplicativo de mobilidade urbana no estilo Uber, pensado para São João do Piauí.\n\nPassageiros pedem corridas e acompanham o motorista; o app conta com busca de lugares assistida por IA e pagamentos integrados.", tech:["App mobile","Mapas","IA","Pagamentos"], color:"#e0a85a", featured:true, published:true},
+  {title:"Clínica Aurora", type:"modelo", category:"Site para clínicas", year:"2026", short:"Modelo de site para clínicas, pronto para apresentar e personalizar.", description:"Modelo de site para clínicas, pensado para ser apresentado a donas de clínicas e usado de verdade: serviços, equipe, agendamento e contato.", tech:["Site","Animações","Responsivo"], color:"#7fc8c0", featured:false, published:true},
+  {title:"Valença & Prado", type:"modelo", category:"Advocacia", year:"2026", short:"Site elegante para escritório de advocacia, com tela de entrada.", description:"Modelo de site para escritórios de advocacia: visual sóbrio e elegante, tela de entrada e animações no scroll.", tech:["Site","Tela de entrada","Scroll animations"], color:"#9a8a6a", featured:false, published:true},
+  {title:"Gelateria Amarena", type:"modelo", category:"Sorveteria", year:"2026", short:"Catálogo, vitrines e um cardápio que o dono monta e imprime.", description:"Modelo de site para sorveterias com catálogo, vitrines, abas e animações. Inclui uma área onde o dono monta e imprime o cardápio.", tech:["Catálogo","Cardápio imprimível","Animações"], color:"#e98aa8", featured:true, published:true},
+  {title:"Vigora Suplementos", type:"modelo", category:"Loja de suplementos", year:"2026", short:"Amostra de loja de suplementos organizada e cheia de interações.", description:"Modelo de site para loja de suplementos: organizado, com interações, tela de entrada e animações.", tech:["Loja","Interações","Tela de entrada"], color:"#9bd35a", featured:false, published:true},
+  {title:"Convite Nerys & Mirelly", type:"projeto", category:"Convite digital", year:"2026", short:"Convite de casamento com envelope animado, RSVP e lista de presentes.", description:"Site de convite de casamento: envelope com selo, contagem regressiva, confirmação de presença, lista de presentes via PIX e painel administrativo para os noivos.", tech:["Convite","RSVP","PIX","Painel admin"], color:"#c9a0d8", featured:false, published:true},
+  {title:"App da loja de celulares", type:"projeto", category:"PDV + E-commerce", year:"2026", short:"Sistema completo: ponto de venda, estoque e loja online.", description:"Aplicativo de vendas para loja de celulares e acessórios, unindo PDV, controle de estoque e loja online, com telas separadas para funcionários e clientes.", tech:["PDV","Estoque","E-commerce","Mobile"], color:"#6a9cff", featured:false, published:true}
+];
+
+/* ========================= Firebase / armazenamento ========================= */
+let fb = null;
+async function initFB() {
+  if (!USE_FB) return;
+  const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+  const [appM, fs, au] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-auth.js')]);
+  const app = appM.initializeApp(FIREBASE_CONFIG);
+  fb = { db: fs.getFirestore(app), auth: au.getAuth(app), fs, au };
+}
+const LS = 'portfolio_demo_v1';
+function demoData() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(LS)); } catch {}
+  if (!d) { d = { profile: { ...DEFAULT_PROFILE }, projects: SEED.map((p, i) => ({ ...p, id: 'p' + i, order: i })), messages: [] }; demoSave(d); }
+  return d;
+}
+function demoSave(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch { toast('Sem espaço no navegador (imagens muito grandes?)', 'bad'); } }
+const sortP = l => l.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+
+const api = {
+  async profile() {
+    if (!fb) return { ...DEFAULT_PROFILE, ...demoData().profile };
+    const s = await fb.fs.getDoc(fb.fs.doc(fb.db, 'settings', 'profile'));
+    return { ...DEFAULT_PROFILE, ...(s.exists() ? s.data() : {}) };
+  },
+  async saveProfile(p) {
+    if (!fb) { const d = demoData(); d.profile = p; demoSave(d); return; }
+    await fb.fs.setDoc(fb.fs.doc(fb.db, 'settings', 'profile'), p);
+  },
+  async projects(all = false) {
+    if (!fb) { const l = demoData().projects; return sortP(all ? [...l] : l.filter(p => p.published)); }
+    const { collection, query, where, getDocs } = fb.fs;
+    const ref = collection(fb.db, 'projects');
+    const s = await getDocs(all ? ref : query(ref, where('published', '==', true)));
+    return sortP(s.docs.map(d => ({ id: d.id, ...d.data() })));
+  },
+  async saveProject(p) {
+    const { id, ...data } = p;
+    if (!fb) {
+      const d = demoData();
+      if (id) d.projects = d.projects.map(x => x.id === id ? { ...data, id } : x);
+      else d.projects.push({ ...data, id: 'p' + Date.now() });
+      demoSave(d); return;
+    }
+    if (id) await fb.fs.setDoc(fb.fs.doc(fb.db, 'projects', id), data);
+    else await fb.fs.addDoc(fb.fs.collection(fb.db, 'projects'), data);
+  },
+  async delProject(id) {
+    if (!fb) { const d = demoData(); d.projects = d.projects.filter(x => x.id !== id); demoSave(d); return; }
+    await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'projects', id));
+  },
+  async sendMessage(m) {
+    if (!fb) { const d = demoData(); d.messages.unshift({ ...m, id: 'm' + Date.now(), createdAt: Date.now() }); demoSave(d); return; }
+    await fb.fs.addDoc(fb.fs.collection(fb.db, 'messages'), { ...m, createdAt: fb.fs.serverTimestamp() });
+  },
+  async messages() {
+    if (!fb) return demoData().messages;
+    const { collection, query, orderBy, getDocs } = fb.fs;
+    const s = await getDocs(query(collection(fb.db, 'messages'), orderBy('createdAt', 'desc')));
+    return s.docs.map(d => { const x = d.data(); return { id: d.id, ...x, createdAt: x.createdAt?.toMillis ? x.createdAt.toMillis() : x.createdAt }; });
+  },
+  async delMessage(id) {
+    if (!fb) { const d = demoData(); d.messages = d.messages.filter(x => x.id !== id); demoSave(d); return; }
+    await fb.fs.deleteDoc(fb.fs.doc(fb.db, 'messages', id));
+  }
+};
+
+/* ========================= renderização pública ========================= */
+let PROFILE = { ...DEFAULT_PROFILE }, PROJECTS = [], FILTER = 'todos';
+const lines = s => String(s || '').split('\n').map(l => l.trim()).filter(Boolean);
+const list = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+const split = (text, base = 0, step = .045) => [...text].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="transition-delay:${(base + i * step).toFixed(3)}s">${esc(c)}</span>`).join('');
+
+function cover(p, withTitle = true) {
+  const img = safeImg(p.image);
+  if (img) return `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">`;
+  return `<div class="ph" style="--c:${safeColor(p.color)}"><div class="ph-in"><span class="big">${esc((p.title || '?').trim()[0])}</span>${withTitle ? `<span class="ttl">${esc(p.category || p.title)}</span>` : ''}</div></div>`;
+}
+
+function renderProfile() {
+  const p = PROFILE;
+  const parts = p.name.trim().split(/\s+/);
+  const first = parts.shift() || '', rest = parts.join(' ');
+  document.title = `${p.name} — Portfólio`;
+  $('#hn1').innerHTML = split(first, 0);
+  $('#hn2').innerHTML = split(rest || '', .25);
+  $('#introName').innerHTML = [...first].map((c, i) => `<span class="ch" style="animation-delay:${.2 + i * .06}s">${esc(c)}</span>`).join('') + (rest ? ` <em>${[...rest].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="animation-delay:${.5 + i * .05}s">${esc(c)}</span>`).join('')}</em>` : '');
+  const ini = esc(p.initials || 'T.C').replace('.', '<b>.</b>');
+  $$('.logo').forEach(l => { const s = l.querySelector('small'); l.innerHTML = ini + (s ? ' ' + s.outerHTML : ''); });
+  $('#avail').textContent = p.available;
+  $('#heroSub').textContent = p.headline;
+  $('#aboutTxt').textContent = p.about;
+  $('#statement').innerHTML = String(p.statement).split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+  const mq = list(p.marquee); const mqH = mq.map(t => `<span>${esc(t)}</span>`).join('');
+  $('#mq').innerHTML = mqH + mqH;
+  $('#svc').innerHTML = lines(p.services).map((l, i) => { const [t, d] = l.split('|'); return `<div class="svc-i rv" style="--d:${i * .08}s"><span class="svc-n">0${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d || '')}</p></div>`; }).join('');
+  const links = [];
+  if (p.email) links.push([`mailto:${p.email}`, p.email, 'E-mail']);
+  if (p.whatsapp) links.push([`https://wa.me/${p.whatsapp.replace(/\D/g, '')}`, 'WhatsApp', 'Conversar']);
+  if (p.instagram) links.push([`https://instagram.com/${p.instagram.replace(/^@/, '')}`, '@' + p.instagram.replace(/^@/, ''), 'Instagram']);
+  if (p.github) links.push([safeLink(p.github) || `https://github.com/${p.github}`, 'GitHub', 'Código']);
+  if (p.linkedin) links.push([safeLink(p.linkedin) || `https://linkedin.com/in/${p.linkedin}`, 'LinkedIn', 'Perfil']);
+  $('#ctLinks').innerHTML = links.length ? links.map(([h, t, s]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)} <small>${esc(s)} ↗</small></a>`).join('') : `<p style="color:var(--mut)">Configure seus contatos no painel administrativo.</p>`;
+  $('#ftName').textContent = `© ${new Date().getFullYear()} ${p.name}. Todos os direitos reservados.`;
+  startRotator();
+}
+function renderStats() {
+  const pj = PROJECTS.filter(p => p.type !== 'modelo').length, md = PROJECTS.filter(p => p.type === 'modelo').length;
+  $('#stats').innerHTML = lines(PROFILE.stats).map(l => {
+    let [v, t] = l.split('|'); v = v.replace('{projetos}', pj).replace('{modelos}', md).replace('{total}', PROJECTS.length);
+    const m = v.match(/^(\d+)(.*)$/);
+    return `<div class="stat"><b ${m ? `data-count="${m[1]}" data-suf="${esc(m[2])}"` : ''}>${m ? '0' + esc(m[2]) : esc(v)}</b><span>${esc(t || '')}</span></div>`;
+  }).join('');
+  $$('#stats [data-count]').forEach(el => countObs.observe(el));
+}
+function renderFilters() {
+  const c = { todos: PROJECTS.length, projeto: PROJECTS.filter(p => p.type !== 'modelo').length, modelo: PROJECTS.filter(p => p.type === 'modelo').length };
+  $('#filters').innerHTML = [['todos', 'Todos'], ['projeto', 'Projetos'], ['modelo', 'Modelos']].map(([k, t]) => `<button class="flt mag ${FILTER === k ? 'act' : ''}" data-f="${k}">${t}<sup>${c[k]}</sup></button>`).join('');
+}
+function renderGrid() {
+  const l = PROJECTS.filter(p => FILTER === 'todos' || (FILTER === 'modelo' ? p.type === 'modelo' : p.type !== 'modelo'));
+  $('#grid').innerHTML = l.length ? l.map((p, i) => `
+    <article class="card rv ${p.featured ? 'feat' : ''}" data-id="${esc(p.id)}" style="--d:${(i % 2) * .12}s" data-cur="Abrir">
+      <div class="cover">${cover(p)}<span class="badge ${p.type === 'modelo' ? 'm' : ''}">${p.type === 'modelo' ? 'Modelo' : 'Projeto'}</span></div>
+      <div class="card-meta"><h3>${esc(p.title)}</h3><span class="cat">${esc(p.category || '')}${p.year ? ' · ' + esc(p.year) : ''}</span></div>
+      <p>${esc(p.short || '')}</p>
+    </article>`).join('') : `<div class="empty">Nenhum trabalho publicado aqui ainda.</div>`;
+  observeAll(); bindHover(); bindTilt();
+}
+function openProject(id) {
+  const p = PROJECTS.find(x => x.id === id); if (!p) return;
+  const link = safeLink(p.link);
+  $('#pmC').innerHTML = `
+    <div class="pm-cover">${cover(p)}</div>
+    <div class="pm-body">
+      <div><span class="badge ${p.type === 'modelo' ? 'm' : ''}" style="position:static;display:inline-block">${p.type === 'modelo' ? 'Modelo' : 'Projeto'}</span>
+        <h2>${esc(p.title)}</h2><p class="desc">${esc(p.description || p.short || '')}</p>
+        ${link ? `<a class="btn solid mag" href="${esc(link)}" target="_blank" rel="noopener" style="margin-top:28px">Ver ao vivo <span class="ar">→</span></a>` : ''}
+      </div>
+      <div class="pm-side"><dl>
+        ${p.category ? `<div><dt>Categoria</dt><dd>${esc(p.category)}</dd></div>` : ''}
+        ${p.year ? `<div><dt>Ano</dt><dd>${esc(p.year)}</dd></div>` : ''}
+        ${(p.tech || []).length ? `<div><dt>Recursos</dt><dd class="chips">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</dd></div>` : ''}
+      </dl></div>
+    </div>`;
+  $('#pm').classList.add('on'); document.body.classList.add('lock');
+}
+function closeProject() { $('#pm').classList.remove('on'); if (!$('#admin').classList.contains('on')) document.body.classList.remove('lock'); }
+
+/* ========================= animações ========================= */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+const observeAll = () => $$('.rv:not(.in),.rv-mask:not(.in)').forEach(el => io.observe(el));
+const countObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; countObs.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, suf = el.dataset.suf || '', t0 = performance.now(), dur = 1600;
+  const tick = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 4))); el.textContent = String(v).padStart(String(to).length > 1 ? 2 : 1, '0') + suf; if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}), { threshold: .5 });
+
+let rotT;
+function startRotator() {
+  clearInterval(rotT); const words = list(PROFILE.rotate); const el = $('#rot'); let i = 0;
+  el.textContent = words[0] || '';
+  if (words.length < 2) return;
+  rotT = setInterval(() => { el.classList.add('out'); setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove('out'); }, 450); }, 2600);
+}
+
+// cursor
+const cur = $('.cur'), ring = $('.cur-r'); let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+(function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+function bindHover() {
+  $$('[data-cur]').forEach(el => { if (el._h) return; el._h = 1; el.addEventListener('mouseenter', () => { ring.classList.add('big'); ring.dataset.t = el.dataset.cur; }); el.addEventListener('mouseleave', () => { ring.classList.remove('big'); ring.dataset.t = ''; }); });
+  if (!matchMedia('(pointer:fine)').matches || reduce) return;
+  $$('.mag').forEach(el => { if (el._m) return; el._m = 1;
+    el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    el.addEventListener('mouseleave', () => { el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1),color .5s,border-color .5s'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 600); });
+  });
+}
+function bindTilt() {
+  if (!matchMedia('(pointer:fine)').matches || reduce) return;
+  $$('.card').forEach(c => { const cv = c.querySelector('.cover');
+    c.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; cv.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; });
+    c.addEventListener('mouseleave', () => cv.style.transform = '');
+  });
+}
+
+// scroll: progresso, nav, parallax, texto gigante, frase do "sobre"
+let lastY = 0, ticking = false;
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  $('#prog').style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  const nav = $('#nav'); nav.classList.toggle('solid', y > 40); nav.classList.toggle('hide', y > lastY && y > 500 && !document.body.classList.contains('menu')); lastY = y;
+  if (!reduce) {
+    $('.o1').style.transform = `translateY(${y * .25}px)`; $('.o2').style.transform = `translateY(${-y * .15}px)`;
+    const bt = $('#bt1'), r = bt.parentElement.getBoundingClientRect();
+    bt.style.transform = `translateX(${(r.top - innerHeight) * .35}px)`;
+  }
+  const st = $('#statement'), sr = st.getBoundingClientRect(), ws = st.children;
+  const k = Math.min(1, Math.max(0, (innerHeight * .85 - sr.top) / (sr.height + innerHeight * .35)));
+  const n = Math.round(k * ws.length); for (let i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < n);
+  let act = ''; $$('main section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) act = s.id; });
+  $$('.nav-links a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + act));
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('mousemove', e => { if (reduce) return; const x = (e.clientX / innerWidth - .5) * 40, y = (e.clientY / innerHeight - .5) * 40; $('.hero-grid').style.transform = `translate(${x * .3}px,${y * .3}px)`; });
+
+/* ========================= entrada ========================= */
+async function runIntro() {
+  $('#yr1').textContent = new Date().getFullYear();
+  const bar = $('#introBar'), cnt = $('#introCount'), t0 = performance.now(), dur = reduce ? 200 : 2200;
+  await new Promise(res => { const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); bar.style.transform = `scaleX(${e})`; cnt.textContent = String(Math.round(e * 100)).padStart(3, '0'); k < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); });
+  $('#enterBtn').classList.add('show');
+}
+function enterSite() {
+  const intro = $('#intro'); if (intro.classList.contains('open')) return;
+  intro.classList.add('open'); document.body.classList.remove('lock');
+  setTimeout(() => { $('#heroTitle').classList.add('played'); observeAll(); }, 450);
+  setTimeout(() => intro.classList.add('gone'), 1400);
+  try { sessionStorage.setItem('entered', '1'); } catch {}
+}
+$('#enterBtn').addEventListener('click', enterSite);
+$('#skipBtn').addEventListener('click', enterSite);
+addEventListener('keydown', e => { if (e.key === 'Enter' && $('#enterBtn').classList.contains('show') && !$('#intro').classList.contains('open')) enterSite(); if (e.key === 'Escape') { closeProject(); closeEditor(); } });
+
+/* ========================= interações públicas ========================= */
+$('#filters').addEventListener('click', async e => {
+  const b = e.target.closest('[data-f]'); if (!b || b.dataset.f === FILTER) return;
+  FILTER = b.dataset.f; renderFilters(); bindHover();
+  const g = $('#grid'); g.classList.add('fade'); await sleep(380); renderGrid(); g.classList.remove('fade');
+});
+$('#grid').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProject(c.dataset.id); });
+$('#pm').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeProject(); });
+$('#burger').addEventListener('click', () => { document.body.classList.toggle('menu'); });
+$$('#mmenu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu')));
+
+$('#ctForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('#cHp').value) return; // robô
+  const last = +(sessionStorage.getItem('lastMsg') || 0);
+  if (Date.now() - last < 60000) return toast('Aguarde um minuto para enviar outra mensagem.', 'bad');
+  const m = { name: $('#cName').value.trim().slice(0, 80), email: $('#cEmail').value.trim().slice(0, 120), msg: $('#cMsg').value.trim().slice(0, 2000) };
+  if (!m.name || !m.email || !m.msg) return;
+  const btn = $('#cBtn'); btn.disabled = true; btn.firstChild.textContent = 'Enviando... ';
+  try { await api.sendMessage(m); sessionStorage.setItem('lastMsg', Date.now()); e.target.reset(); toast('Mensagem enviada! Retorno em breve.'); }
+  catch (err) { console.error(err); toast('Não foi possível enviar. Tente pelo WhatsApp.', 'bad'); }
+  btn.disabled = false; btn.firstChild.textContent = 'Enviar mensagem ';
+});
+
+/* =========================================================
+   PAINEL ADMIN  (acesse: seusite.com/#admin)
+   ========================================================= */
+let ALL = [], editing = null, edImage = '', idleT, isAdmin = false;
+const lockKey = 'adm_lock';
+const getLock = () => { try { return JSON.parse(localStorage.getItem(lockKey)) || { n: 0, until: 0 }; } catch { return { n: 0, until: 0 }; } };
+const setLock = v => { try { localStorage.setItem(lockKey, JSON.stringify(v)); } catch {} };
+
+function openAdmin() {
+  $('#intro').classList.add('open', 'gone');
+  $('#admin').classList.add('on'); document.body.classList.add('lock');
+  $('#demoWarn').style.display = USE_FB ? 'none' : 'block';
+  if (!USE_FB && sessionStorage.getItem('demo_admin') === '1') showDash({ email: 'modo demonstração' });
+}
+function closeAdmin() { $('#admin').classList.remove('on'); document.body.classList.remove('lock'); }
+function route() { if (location.hash === '#admin') openAdmin(); else if ($('#admin').classList.contains('on')) { closeAdmin(); refreshPublic(); } }
+addEventListener('hashchange', route);
+$('#backSite').addEventListener('click', e => { e.preventDefault(); location.hash = ''; });
+$('#viewSite').addEventListener('click', e => { e.preventDefault(); location.hash = ''; });
+
+$('#loginF').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#lMsg'), L = getLock();
+  if (L.until > Date.now()) { msg.className = 'msg bad'; msg.textContent = `Muitas tentativas. Tente em ${Math.ceil((L.until - Date.now()) / 1000)}s.`; return; }
+  const email = $('#lEmail').value.trim(), pass = $('#lPass').value;
+  $('#lBtn').disabled = true; msg.className = 'msg'; msg.textContent = 'Verificando...';
+  try {
+    if (!fb) {
+      if (pass !== 'admin123') throw new Error('senha');
+      sessionStorage.setItem('demo_admin', '1'); showDash({ email: 'modo demonstração' });
+    } else {
+      await fb.au.setPersistence(fb.auth, fb.au.browserSessionPersistence);
+      await fb.au.signInWithEmailAndPassword(fb.auth, email, pass);
+    }
+    setLock({ n: 0, until: 0 }); $('#lPass').value = ''; msg.textContent = '';
+  } catch (err) {
+    const n = L.n + 1; setLock({ n, until: n >= 5 ? Date.now() + 60000 * Math.min(10, n - 4) : 0 });
+    msg.className = 'msg bad'; msg.textContent = 'E-mail ou senha incorretos.';
+  }
+  $('#lBtn').disabled = false;
+});
+
+async function showDash(user) {
+  if (USE_FB && ADMIN_UID && user.uid !== ADMIN_UID) { await fb.au.signOut(fb.auth); $('#lMsg').className = 'msg bad'; $('#lMsg').textContent = 'Esta conta não tem permissão.'; return; }
+  isAdmin = true;
+  $('#loginV').style.display = 'none'; $('#dashV').classList.add('on');
+  $('#who').textContent = user.email || '';
+  resetIdle();
+  await Promise.all([loadAdminProjects(), loadProfileForm(), loadMessages()]);
+}
+async function logout() {
+  isAdmin = false; sessionStorage.removeItem('demo_admin');
+  if (fb) await fb.au.signOut(fb.auth);
+  $('#dashV').classList.remove('on'); $('#loginV').style.display = '';
+  toast('Você saiu do painel.');
+}
+$('#logout').addEventListener('click', logout);
+function resetIdle() { clearTimeout(idleT); if (isAdmin) idleT = setTimeout(() => { logout(); toast('Sessão encerrada por inatividade.'); }, 30 * 60 * 1000); }
+['click', 'keydown', 'mousemove', 'touchstart'].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
+
+$$('.side [data-tab]').forEach(b => b.addEventListener('click', () => {
+  $$('.side [data-tab]').forEach(x => x.classList.toggle('act', x === b));
+  $$('.tab').forEach(t => t.classList.toggle('on', t.id === b.dataset.tab));
+  document.body.classList.remove('amenu');
+}));
+$('#amenuBtn').addEventListener('click', () => document.body.classList.toggle('amenu'));
+
+// projetos
+async function loadAdminProjects() {
+  try { ALL = await api.projects(true); } catch (e) { console.error(e); toast('Erro ao carregar projetos. Confira as regras do Firestore.', 'bad'); ALL = []; }
+  const pub = ALL.filter(p => p.published).length;
+  $('#kpis').innerHTML = [[ALL.length, 'Total'], [pub, 'Publicados'], [ALL.filter(p => p.type === 'modelo').length, 'Modelos'], [ALL.filter(p => p.featured).length, 'Destaques']].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join('');
+  $('#seedBtn').style.display = ALL.length ? 'none' : '';
+  $('#plist').innerHTML = ALL.length ? ALL.map((p, i) => `
+    <div class="row" data-id="${esc(p.id)}">
+      <div class="thumb">${cover(p, false)}</div>
+      <div><h4>${esc(p.title)} <span class="pill ${p.published ? 'on' : 'off'}">${p.published ? 'Publicado' : 'Oculto'}</span>${p.featured ? '<span class="pill f">Destaque</span>' : ''}</h4>
+        <small>${p.type === 'modelo' ? 'Modelo' : 'Projeto'} · ${esc(p.category || 'Sem categoria')}${p.year ? ' · ' + esc(p.year) : ''}</small></div>
+      <div class="acts">
+        <button class="ib" data-a="up" title="Subir" ${i === 0 ? 'disabled style="opacity:.3"' : ''}>↑</button>
+        <button class="ib" data-a="down" title="Descer" ${i === ALL.length - 1 ? 'disabled style="opacity:.3"' : ''}>↓</button>
+        <button class="ib" data-a="pub" title="${p.published ? 'Ocultar' : 'Publicar'}">${p.published ? '◉' : '○'}</button>
+        <button class="ib" data-a="feat" title="Destaque">★</button>
+        <button class="ib" data-a="edit" title="Editar">✎</button>
+        <button class="ib del" data-a="del" title="Excluir">🗑</button>
+      </div>
+    </div>`).join('') : `<div class="empty">Nenhum projeto ainda. Crie o primeiro ou importe os trabalhos iniciais.</div>`;
+}
+$('#plist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.closest('.row').dataset.id, i = ALL.findIndex(p => p.id === id), p = ALL[i];
+  try {
+    if (b.dataset.a === 'edit') return openEditor(p);
+    if (b.dataset.a === 'del') { if (!confirm(`Excluir "${p.title}"? Isso não pode ser desfeito.`)) return; await api.delProject(id); toast('Projeto excluído.'); }
+    if (b.dataset.a === 'pub') { await api.saveProject({ ...p, published: !p.published }); toast(p.published ? 'Projeto ocultado.' : 'Projeto publicado.'); }
+    if (b.dataset.a === 'feat') { await api.saveProject({ ...p, featured: !p.featured }); }
+    if (b.dataset.a === 'up' || b.dataset.a === 'down') {
+      const j = b.dataset.a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= ALL.length) return;
+      const reordered = [...ALL]; [reordered[i], reordered[j]] = [reordered[j], reordered[i]];
+      await Promise.all(reordered.map((x, k) => x.order === k ? null : api.saveProject({ ...x, order: k })));
+    }
+    await loadAdminProjects();
+  } catch (err) { console.error(err); toast('Sem permissão ou erro de conexão.', 'bad'); }
+});
+$('#seedBtn').addEventListener('click', async () => {
+  try { for (let i = 0; i < SEED.length; i++) await api.saveProject({ ...SEED[i], order: i, image: '', link: '' }); toast('Trabalhos importados!'); await loadAdminProjects(); }
+  catch (e) { console.error(e); toast('Erro ao importar.', 'bad'); }
+});
+
+// editor
+const F = () => $('#edF');
+function setPrev() {
+  const f = F(), p = { title: f.title.value || '?', category: f.category.value, color: f.color.value, image: edImage || f.imageUrl.value };
+  $('#edPrev').innerHTML = cover(p);
+}
+function openEditor(p = null) {
+  editing = p; const f = F(); f.reset();
+  $('#edT').textContent = p ? 'Editar projeto' : 'Novo projeto';
+  const d = p || { type: 'projeto', published: true, color: '#d6b27c' };
+  ['title', 'category', 'year', 'short', 'description', 'link'].forEach(k => f[k].value = d[k] || '');
+  f.type.value = d.type || 'projeto'; f.color.value = safeColor(d.color);
+  f.tech.value = (d.tech || []).join(', ');
+  f.published.checked = d.published !== false; f.featured.checked = !!d.featured;
+  edImage = d.image && d.image.startsWith('data:') ? d.image : '';
+  f.imageUrl.value = d.image && !d.image.startsWith('data:') ? d.image : '';
+  setPrev(); $('#ed').classList.add('on');
+}
+function closeEditor() { $('#ed').classList.remove('on'); editing = null; }
+$('#newBtn').addEventListener('click', () => openEditor());
+$('#ed').addEventListener('click', e => { if (e.target.closest('[data-edclose]')) closeEditor(); });
+['title', 'category', 'color', 'imageUrl'].forEach(k => F()[k].addEventListener('input', setPrev));
+$('#edRmImg').addEventListener('click', () => { edImage = ''; F().imageUrl.value = ''; $('#edFile').value = ''; setPrev(); });
+$('#edFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  if (!file.type.startsWith('image/')) return toast('Escolha um arquivo de imagem.', 'bad');
+  try { toast('Otimizando imagem...'); edImage = await compress(file); F().imageUrl.value = ''; setPrev(); toast('Imagem pronta.'); }
+  catch { toast('Imagem muito grande mesmo após compressão.', 'bad'); }
+});
+function compress(file, max = 1400, q = .82) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, max / Math.max(img.width, img.height)), w = Math.round(img.width * r), h = Math.round(img.height * r);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
+      const fmt = c.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+      let qq = q, out = c.toDataURL(fmt, qq);
+      while (out.length > 700000 && qq > .35) { qq -= .1; out = c.toDataURL(fmt, qq); }
+      out.length > 700000 ? rej(new Error('big')) : res(out);
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+$('#edF').addEventListener('submit', async e => {
+  e.preventDefault(); const f = F();
+  const imgUrl = f.imageUrl.value.trim();
+  if (imgUrl && !safeImg(imgUrl)) return toast('Link de imagem inválido (use https://).', 'bad');
+  if (f.link.value.trim() && !safeLink(f.link.value)) return toast('Link do projeto inválido (use https://).', 'bad');
+  const data = {
+    title: f.title.value.trim().slice(0, 80), type: f.type.value === 'modelo' ? 'modelo' : 'projeto',
+    category: f.category.value.trim().slice(0, 40), year: f.year.value.trim().slice(0, 10),
+    short: f.short.value.trim().slice(0, 160), description: f.description.value.trim().slice(0, 3000),
+    tech: list(f.tech.value).slice(0, 12).map(t => t.slice(0, 30)), link: safeLink(f.link.value),
+    image: edImage || safeImg(imgUrl), color: safeColor(f.color.value),
+    published: f.published.checked, featured: f.featured.checked,
+    order: editing ? (editing.order ?? ALL.length) : ALL.length, updatedAt: Date.now()
+  };
+  if (!data.title) return toast('Dê um título ao projeto.', 'bad');
+  if (editing) data.id = editing.id;
+  const b = $('#edSave'); b.disabled = true;
+  try { await api.saveProject(data); toast('Projeto salvo!'); closeEditor(); await loadAdminProjects(); }
+  catch (err) { console.error(err); toast('Erro ao salvar (sem permissão ou imagem grande).', 'bad'); }
+  b.disabled = false;
+});
+
+// perfil
+const PF = [
+  ['name', 'Seu nome', 'input'], ['initials', 'Iniciais do logo (ex.: T.C)', 'input'],
+  ['available', 'Selo do topo', 'input', 'full'], ['headline', 'Frase de apresentação', 'textarea', 'full'],
+  ['rotate', 'Palavras que alternam no topo', 'input', 'full', 'Separe por vírgula'],
+  ['statement', 'Frase grande do "Sobre"', 'textarea', 'full'], ['about', 'Texto sobre você', 'textarea', 'full'],
+  ['stats', 'Números (valor|rótulo, um por linha)', 'textarea', '', 'Use {projetos}, {modelos} ou {total} para contar automaticamente'],
+  ['services', 'Serviços (título|descrição, um por linha)', 'textarea'],
+  ['marquee', 'Faixa que desliza', 'input', 'full', 'Separe por vírgula'],
+  ['email', 'E-mail', 'input'], ['whatsapp', 'WhatsApp (com DDD, ex.: 5589999999999)', 'input'],
+  ['instagram', 'Instagram (usuário)', 'input'], ['github', 'GitHub (usuário ou link)', 'input'], ['linkedin', 'LinkedIn (usuário ou link)', 'input']
+];
+async function loadProfileForm() {
+  let p; try { p = await api.profile(); } catch { p = { ...DEFAULT_PROFILE }; }
+  $('#profF').innerHTML = PF.map(([k, l, t, c, h]) => `<div class="in2 ${c || ''}"><label>${l}</label>${t === 'textarea' ? `<textarea name="${k}" maxlength="3000">${esc(p[k])}</textarea>` : `<input name="${k}" maxlength="300" value="${esc(p[k])}">`}${h ? `<div class="hint">${h}</div>` : ''}</div>`).join('');
+}
+$('#saveProf').addEventListener('click', async () => {
+  const f = $('#profF'), p = {}; PF.forEach(([k]) => p[k] = f[k].value.trim());
+  if (!p.name) return toast('O nome não pode ficar vazio.', 'bad');
+  try { await api.saveProfile(p); toast('Perfil salvo!'); } catch (e) { console.error(e); toast('Erro ao salvar perfil.', 'bad'); }
+});
+
+// mensagens
+async function loadMessages() {
+  let m = []; try { m = await api.messages(); } catch (e) { console.error(e); }
+  $('#msgCount').textContent = m.length ? `(${m.length})` : '';
+  $('#mlist').innerHTML = m.length ? m.map(x => `
+    <div class="m" data-id="${esc(x.id)}"><div class="m-h"><div><b>${esc(x.name)}</b> <small style="color:var(--mut)">· ${esc(x.email)}</small></div><small style="color:var(--mut)">${x.createdAt ? new Date(x.createdAt).toLocaleString('pt-BR') : ''}</small></div>
+      <p>${esc(x.msg)}</p>
+      <div class="acts" style="justify-content:flex-start;margin-top:12px">${/@/.test(x.email) ? `<a class="btn sm" href="mailto:${esc(x.email)}">Responder</a>` : ''}<button class="ib del" data-del title="Excluir">🗑</button></div>
+    </div>`).join('') : `<div class="empty">Nenhuma mensagem ainda.</div>`;
+}
+$('#reloadMsg').addEventListener('click', loadMessages);
+$('#mlist').addEventListener('click', async e => {
+  if (!e.target.closest('[data-del]')) return; const id = e.target.closest('.m').dataset.id;
+  if (!confirm('Excluir esta mensagem?')) return;
+  try { await api.delMessage(id); loadMessages(); } catch { toast('Erro ao excluir.', 'bad'); }
+});
+
+/* ========================= início ========================= */
+async function refreshPublic() {
+  try { [PROFILE, PROJECTS] = await Promise.all([api.profile(), api.projects(false)]); }
+  catch (e) { console.error(e); PROFILE = { ...DEFAULT_PROFILE }; PROJECTS = []; }
+  renderProfile(); renderStats(); renderFilters(); renderGrid(); bindHover(); onScroll();
+  if ($('#intro').classList.contains('open')) { $('#heroTitle').classList.add('played'); observeAll(); }
+}
+(async () => {
+  renderProfile();
+  const isAdm = location.hash === '#admin';
+  let entered = false; try { entered = sessionStorage.getItem('entered') === '1'; } catch {}
+  if (!isAdm) entered ? enterSite() : runIntro();
+  try { await initFB(); } catch (e) { console.error('Firebase não carregou', e); }
+  if (fb) fb.au.onAuthStateChanged(fb.auth, u => { if (u) showDash(u); });
+  await refreshPublic();
+  route();
+})();
+</script>
 </body>
 </html>
